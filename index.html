@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃溪田舍 · 国风像素田园经营游戏官方网站</title>
+<meta name="description" content="《桃溪田舍》是一款单人、横屏、原创国风像素田园经营游戏。从三亩薄田与一座旧驿站起步，种田、营造、垂钓、养畜、赶集，把桃溪驿长成热闹的桃溪镇。">
+<meta property="og:title" content="桃溪田舍 · 国风像素田园经营游戏官方网站">
+<meta property="og:description" content="把三亩薄田，种成一座热闹小镇。国风像素田园经营游戏《桃溪田舍》官方网站。">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/icon.png">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --paper:#f6efdd;
+  --paper-2:#efe5cc;
+  --card:#fcf8ec;
+  --ink:#28301f;
+  --ink-2:#4f5a44;
+  --muted:#7a8069;
+  --line:rgba(40,48,31,.14);
+  --green:#3f6b47;
+  --green-deep:#2c4b34;
+  --peach:#d9796b;
+  --peach-soft:#f3d4c8;
+  --gold:#b88a45;
+  --tap:#12b3a6;
+  --tap-deep:#0b8f85;
+  --shadow:0 18px 50px rgba(46,38,22,.16);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);line-height:1.75;
+  background:
+    radial-gradient(1200px 500px at 85% -5%, rgba(217,121,107,.12), transparent 60%),
+    radial-gradient(900px 420px at 5% 18%, rgba(63,107,71,.10), transparent 60%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:rgba(217,121,107,.28)}
+
+/* ---------- 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(12px);
+  background:rgba(246,239,221,.86);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:1200px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.brand img{width:40px;height:40px;border-radius:9px;border:2px solid rgba(40,48,31,.22);box-shadow:0 4px 10px rgba(40,48,31,.14)}
+.brand b{font-family:var(--serif);font-size:21px;letter-spacing:.14em;font-weight:700}
+.brand small{display:block;font-size:10px;letter-spacing:.32em;color:var(--muted);margin-top:-5px}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;font-size:14px;color:var(--ink-2);
+  padding:7px 13px;border-radius:999px;transition:.2s;
+}
+.nav-links a:hover{background:rgba(63,107,71,.12);color:var(--green-deep)}
+.nav-tap{
+  flex:none;margin-left:8px;text-decoration:none;font-size:14px;font-weight:700;
+  color:#fff;background:linear-gradient(180deg,var(--tap),var(--tap-deep));
+  padding:9px 18px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(11,143,133,.28);transition:.2s;
+}
+.nav-tap:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(11,143,133,.34)}
+
+/* ---------- 首屏 ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:58px 24px 40px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.28em;
+  color:var(--green);font-weight:600;margin:0 0 18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--green)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(56px,7vw,92px);line-height:1.05;margin:0;
+  letter-spacing:.10em;font-weight:900;color:#22291a;
+  text-shadow:0 2px 0 rgba(255,255,255,.55);
+}
+.hero h1 em{font-style:normal;color:var(--peach)}
+.hero .sub{
+  font-family:var(--serif);font-size:clamp(19px,2.1vw,25px);letter-spacing:.2em;
+  margin:16px 0 0;color:var(--ink-2);font-weight:600;
+}
+.hero .lede{margin:20px 0 0;color:var(--ink-2);font-size:15.5px;max-width:33em;text-align:justify}
+.seal{
+  display:inline-block;vertical-align:8px;margin-left:12px;font-family:var(--serif);
+  background:var(--peach);color:#fff8ef;font-size:13px;letter-spacing:.18em;
+  padding:5px 8px 5px 10px;border-radius:5px;line-height:1.35;font-weight:700;
+  box-shadow:inset 0 0 0 1.5px rgba(255,248,239,.45);
+  writing-mode:vertical-rl;text-orientation:upright;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+
+/* TapTap 官方下载挂件 */
+.tap-widget{
+  display:inline-flex;align-items:center;gap:13px;text-decoration:none;
+  background:linear-gradient(180deg,#16c2b4,#0b9389);
+  color:#fff;padding:10px 22px 10px 12px;border-radius:16px;
+  box-shadow:0 10px 26px rgba(11,143,133,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.tap-widget:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,143,133,.38), inset 0 1px 0 rgba(255,255,255,.28)}
+.tap-widget img{width:48px;height:48px;border-radius:11px;border:2px solid rgba(255,255,255,.7);box-shadow:0 3px 8px rgba(0,0,0,.16)}
+.tap-widget .tw-t{display:flex;flex-direction:column;line-height:1.28;text-align:left}
+.tap-widget .tw-t b{font-size:16.5px;letter-spacing:.02em;font-weight:700}
+.tap-widget .tw-t small{font-size:11.5px;opacity:.9;letter-spacing:.06em;margin-top:2px}
+.tap-widget .tw-logo{
+  margin-left:4px;font-size:11px;font-weight:800;letter-spacing:.02em;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+  padding:2px 7px;border-radius:6px;align-self:center;
+}
+.ghost-btn{
+  text-decoration:none;font-size:14.5px;font-weight:600;color:var(--green-deep);
+  border:1px solid rgba(63,107,71,.4);padding:12px 20px;border-radius:14px;
+  background:rgba(252,248,236,.6);transition:.2s;
+}
+.ghost-btn:hover{background:rgba(63,107,71,.12)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.hero-meta li{
+  font-size:12.5px;color:var(--ink-2);letter-spacing:.08em;
+  border:1px solid var(--line);padding:4px 11px;border-radius:999px;background:rgba(252,248,236,.55);
+}
+
+/* 首屏主视觉画框 */
+.art{position:relative}
+.art-frame{
+  position:relative;border-radius:16px;overflow:hidden;background:#dfd3b6;
+  box-shadow:var(--shadow), 0 0 0 1px rgba(40,48,31,.14), 0 0 0 7px rgba(252,248,236,.72), 0 0 0 8px rgba(40,48,31,.12);
+  transform:rotate(.6deg);
+}
+.art-frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.art-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,224,.10),transparent 30%,rgba(24,30,18,.18));
+  box-shadow:inset 0 0 0 1px rgba(255,250,236,.4);
+  border-radius:16px;
+}
+.art-note{
+  position:absolute;left:-10px;bottom:-20px;background:var(--card);border:1px solid var(--line);
+  padding:10px 16px;border-radius:12px;box-shadow:0 12px 26px rgba(46,38,22,.16);
+  font-family:var(--serif);font-size:13.5px;letter-spacing:.08em;color:var(--ink-2);
+  display:flex;align-items:center;gap:8px;transform:rotate(-1deg);
+}
+.art-note i{width:8px;height:8px;border-radius:2px;background:var(--peach);display:inline-block;transform:rotate(45deg)}
+
+/* ---------- 通用区块 ---------- */
+section.block{max-width:1200px;margin:0 auto;padding:76px 24px 10px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.sec-head .left{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.2em;font-weight:700}
+.sec-head h2{font-family:var(--serif);font-size:clamp(27px,3vw,36px);margin:0;letter-spacing:.14em;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px;letter-spacing:.06em;max-width:32em}
+
+/* 缘起 */
+.story{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.story-text p{margin:0 0 16px;color:var(--ink-2);font-size:15.5px;text-align:justify}
+.story-text p:first-child::first-letter{
+  font-family:var(--serif);font-size:52px;font-weight:800;color:var(--green-deep);
+  float:left;line-height:.95;padding:4px 10px 0 0;
+}
+.pull{
+  margin:26px 0 0;padding:18px 22px;border-left:3px solid var(--peach);
+  background:linear-gradient(90deg,rgba(243,212,200,.5),rgba(243,212,200,0));
+  font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:#5b4638;
+}
+.story-cards{display:grid;gap:12px}
+.chap{
+  display:flex;gap:14px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  box-shadow:0 6px 18px rgba(46,38,22,.06);
+}
+.chap b{font-family:var(--serif);font-size:13px;color:#fff8ef;background:var(--green);padding:3px 8px;border-radius:6px;letter-spacing:.1em;flex:none;margin-top:2px}
+.chap:nth-child(2) b{background:#7d8a5a}
+.chap:nth-child(3) b{background:var(--gold)}
+.chap:nth-child(4) b{background:var(--peach)}
+.chap h3{margin:0 0 3px;font-size:15.5px;letter-spacing:.05em}
+.chap p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+
+/* 实机画面 */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#dbd1b7;cursor:zoom-in;box-shadow:0 8px 22px rgba(46,38,22,.10);margin:0}
+.shot img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.035)}
+.shot figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;
+  background:linear-gradient(180deg,transparent,rgba(18,22,14,.80));
+  color:#fdf8ea;font-size:12.5px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px;align-items:flex-end;
+}
+.shot figcaption b{font-family:var(--serif);font-size:14.5px;letter-spacing:.12em;font-weight:700}
+.shot.big{grid-column:span 2}
+.shot.big figcaption b{font-size:18px}
+.shot.big figcaption{padding:34px 20px 14px;font-size:13.5px}
+@media (max-width:760px){
+  .shots{grid-template-columns:1fr}
+  .shot.big{grid-column:span 1}
+}
+
+/* 玩法 */
+.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:24px 22px 22px;box-shadow:0 8px 22px rgba(46,38,22,.06);overflow:hidden;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(46,38,22,.12)}
+.pcard .num{font-family:var(--serif);font-size:30px;color:rgba(184,138,69,.55);font-weight:800;line-height:1;letter-spacing:.1em}
+.pcard h3{font-family:var(--serif);font-size:18.5px;margin:12px 0 8px;letter-spacing:.1em}
+.pcard p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.75}
+.pcard::after{content:"";position:absolute;right:-24px;top:-24px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(217,121,107,.20), rgba(217,121,107,0));}
+.pcard:nth-child(2n)::after{background:radial-gradient(circle at 35% 35%, rgba(63,107,71,.20), rgba(63,107,71,0))}
+.pcard:nth-child(3n)::after{background:radial-gradient(circle at 35% 35%, rgba(184,138,69,.22), rgba(184,138,69,0))}
+@media (max-width:900px){.play-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.play-grid{grid-template-columns:1fr}}
+
+/* 风物带 */
+.world{
+  max-width:1200px;margin:76px auto 0;padding:0 24px;
+}
+.world-in{
+  background:
+    linear-gradient(180deg, rgba(24,38,30,.86), rgba(20,34,27,.92)),
+    url("assets/shot4.jpg") center 62%/cover no-repeat;
+  color:#f4edd9;border-radius:18px;padding:44px 44px 38px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;
+}
+.world h2{font-family:var(--serif);margin:0 0 12px;font-size:clamp(26px,3vw,34px);letter-spacing:.14em;color:#fbf4df}
+.world p{margin:0;color:rgba(244,237,217,.82);font-size:14.5px;line-height:1.9;text-align:justify}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.place{border:1px solid rgba(244,237,217,.22);border-radius:10px;padding:12px 14px;background:rgba(12,22,17,.34)}
+.place b{font-family:var(--serif);display:block;font-size:15.5px;letter-spacing:.14em;color:#f7e7c2;margin-bottom:2px}
+.place span{font-size:12.5px;color:rgba(244,237,217,.72);line-height:1.6;display:block}
+@media (max-width:900px){.world-in{grid-template-columns:1fr;padding:32px 26px}}
+
+/* 下载 */
+.download{max-width:1200px;margin:0 auto;padding:76px 24px 86px}
+.dl-card{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;
+  background:linear-gradient(135deg,#fcf8ec,#f4ead2);
+  border:1px solid rgba(40,48,31,.18);border-radius:20px;padding:40px 42px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.dl-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(40,48,31,.06) 50%, transparent 50.4%) 0 0/44px 44px,
+    linear-gradient(0deg, transparent 49.6%, rgba(40,48,31,.06) 50%, transparent 50.4%) 0 0/44px 44px;
+  mask-image:linear-gradient(120deg, transparent 35%, #000 100%);
+}
+.dl-card>*{position:relative}
+.dl-card h2{font-family:var(--serif);font-size:clamp(26px,3vw,36px);margin:0 0 10px;letter-spacing:.12em}
+.dl-card .dl-sub{margin:0 0 22px;color:var(--ink-2);font-size:14.5px}
+.dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.dl-meta li{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);background:rgba(252,248,236,.7);border-radius:999px;padding:4px 12px;letter-spacing:.06em}
+.qr-box{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  text-align:center;box-shadow:0 10px 26px rgba(46,38,22,.10);max-width:250px;margin-left:auto;
+}
+.qr-box img{width:100%;height:auto;border-radius:8px}
+.qr-box b{display:block;margin-top:8px;font-family:var(--serif);font-size:14px;letter-spacing:.1em}
+.qr-box span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+@media (max-width:860px){.dl-card{grid-template-columns:1fr;padding:30px 22px}.qr-box{margin:0 auto}}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);background:rgba(239,229,204,.55)}
+.foot{max-width:1200px;margin:0 auto;padding:26px 24px 34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.foot-left{display:flex;align-items:center;gap:10px;font-family:var(--serif);letter-spacing:.12em;font-size:15px}
+.foot-left img{width:28px;height:28px;border-radius:7px;border:1px solid var(--line)}
+.foot-links{display:flex;gap:16px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--green-deep);text-decoration:underline}
+.foot-copy{width:100%;font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+
+/* 灯箱 */
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(16,20,13,.88);padding:26px;cursor:zoom-out;backdrop-filter:blur(4px);
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1240px,94vw);max-height:88vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,250,236,.24)}
+.lightbox span{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#f7efd9;font-size:13.5px;letter-spacing:.1em}
+
+[data-reveal]{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:38px}
+  .art{order:-1;max-width:640px}
+  .story{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="桃溪田舍图标">
+      <span><b>桃溪田舍</b><small>TAO XI TIAN SHE</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#story">缘起</a>
+      <a href="#scenes">实机画面</a>
+      <a href="#play">玩法</a>
+      <a href="#world">桃溪风物</a>
+      <a href="#download">下载</a>
+    </nav>
+    <a class="nav-tap" href="https://tap.cn/k0hoG9Oj" target="_blank" rel="noopener">TapTap 下载</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">国风像素 · 田园经营 · 单人横屏</p>
+      <h1>桃溪<em>田舍</em></h1>
+      <p class="sub">把三亩薄田，种成一座热闹小镇<span class="seal">桃溪</span></p>
+      <p class="lede">现实里连加七十三天班的「牛马」，在凌晨一点倒在工位上；再睁眼，已是古代桃溪驿的新任驿丞。带着一块「古代经营系统」，从漏风的旧驿站、三亩薄田与一眼溪水起步——把田种好，把驿站重新开张。</p>
+      <div class="cta-row">
+        <a class="tap-widget" id="tap-download" href="https://tap.cn/k0hoG9Oj" target="_blank" rel="noopener" aria-label="在 TapTap 下载桃溪田舍">
+          <img src="assets/icon.png" alt="">
+          <span class="tw-t">
+            <b>在 TapTap 下载《桃溪田舍》</b>
+            <small>TapTap 官方下载 · 手机 / PC 均可游玩</small>
+          </span>
+          <span class="tw-logo">TapTap</span>
+        </a>
+        <a class="ghost-btn" href="#scenes">看看实机画面</a>
+      </div>
+      <ul class="hero-meta">
+        <li>单人经营</li>
+        <li>横屏</li>
+        <li>手机 / PC</li>
+        <li>原创国风像素</li>
+      </ul>
+    </div>
+    <div class="art">
+      <div class="art-frame">
+        <img src="assets/hero.jpg" alt="《桃溪田舍》主视觉：驿丞、狸花猫与桃溪驿的田地、水车和远山">
+      </div>
+      <div class="art-note"><i></i>春种一粒粟，秋收满仓粮</div>
+    </div>
+  </section>
+
+  <!-- 缘起 -->
+  <section class="block" id="story">
+    <div class="sec-head" data-reveal>
+      <div class="left"><span class="sec-no">壹 · 缘起</span><h2>从一张工位，到一座驿站</h2></div>
+      <p>没有倒计时，也没有破产。只有四季更替、一封信，和慢慢亮起来的灯。</p>
+    </div>
+    <div class="story">
+      <div class="story-text" data-reveal>
+        <p>你醒来时，身上是粗布短褐，手里是一枚铜印。眼前是一间屋顶漏风的旧驿站、三亩薄田，还有一条从山涧一路流到桃溪渡的溪水。系统说：努力经营，把这里变回热闹的样子。</p>
+        <p>于是白天在院落里耕地、浇水、选种、收获；推开木门，是挂着中堂的堂屋、卧着狸花猫的卧房，和灶火噼啪的灶房。傍晚过桥去桃溪渡，在古井边打水，到石埠头看乌篷船，找阿棠、沈伯、许宁说说话，再抛一竿溪鲫。</p>
+        <p>攒下木材与石料，修引水车、开小作坊、搭溪畔茶棚；南坡的牧场上，鸡舍、羊棚、鱼塘一处一处立起来。鸡会下蛋，羊会剪毛，羊毛在作坊里捻成毛线，塘底悄悄育出珍珠。</p>
+        <p>一季二十八天，四季轮转。春有桃花会，夏开荷月集市，秋赶山神庙会，冬围炉煮茶。从桃溪驿，到桃溪村，再到桃溪镇——这座小镇，是你一锄一锄、一封一封来信里长出来的。</p>
+        <div class="pull">「所有画面、人物、台词、地形与数值，均为独立原创；钱货一律按古制以『文』计。」</div>
+      </div>
+      <div class="story-cards">
+        <div class="chap" data-reveal><b>序章</b><div><h3>凌晨一点的写字楼</h3><p>加班第七十三天，醒来前最后看见的，是亮着白光的工位。</p></div></div>
+        <div class="chap" data-reveal><b>初至</b><div><h3>荒废的桃溪驿</h3><p>铜印尚温，田畦犹在。驿丞的第一件事，是收下第一根萝卜。</p></div></div>
+        <div class="chap" data-reveal><b>系统</b><div><h3>古代经营系统</h3><p>收获、交单、落成建筑都能得「驿务点」，换取种子、牲畜与物资。</p></div></div>
+        <div class="chap" data-reveal><b>升格</b><div><h3>桃溪驿 → 桃溪镇</h3><p>四件复兴差事：交首单，引水入田，开起作坊，搭起茶棚。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实机画面 -->
+  <section class="block" id="scenes">
+    <div class="sec-head" data-reveal>
+      <div class="left"><span class="sec-no">贰 · 实机</span><h2>四时风物，皆在画中</h2></div>
+      <p>以下均为游戏内实机画面，点击可放大查看。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot big" data-reveal data-full="assets/shot1.jpg" data-cap="桃溪驿 · 院落晨光">
+        <img src="assets/shot1.jpg" alt="桃溪驿院落与依山开辟的梯田，远处是水车与晨光">
+        <figcaption><b>桃溪驿 · 院落晨光</b><span>梯田 · 水车 · 旧驿站</span></figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-full="assets/shot2.jpg" data-cap="田间农事">
+        <img src="assets/shot2.jpg" alt="开垦整齐的田畦，作物成行">
+        <figcaption><b>田间农事</b><span>白萝卜 · 稻谷 · 茶青</span></figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-full="assets/shot3.jpg" data-cap="桃溪后山 · 山神庙">
+        <img src="assets/shot3.jpg" alt="后山石阶上的山神庙与香炉">
+        <figcaption><b>后山山神庙</b><span>每日敬香 · 回复体力</span></figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-full="assets/shot4.jpg" data-cap="桃溪渡 · 灯影夜色">
+        <img src="assets/shot4.jpg" alt="夜色中的桃溪渡古井广场，灯笼与莲花河灯点亮">
+        <figcaption><b>桃溪渡 · 灯影夜色</b><span>古井广场 · 夜市灯火</span></figcaption>
+      </figure>
+      <figure class="shot" data-reveal data-full="assets/shot5.jpg" data-cap="驿务簿">
+        <img src="assets/shot5.jpg" alt="游戏内驿务簿界面，收纳委托、订单与营造">
+        <figcaption><b>驿务簿</b><span>委托 · 订单 · 营造 · 畜牧</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 玩法 -->
+  <section class="block" id="play">
+    <div class="sec-head" data-reveal>
+      <div class="left"><span class="sec-no">叁 · 玩法</span><h2>一亩田，也有千百种过法</h2></div>
+      <p>种、养、造、逛、读信——节奏由你，不催不赶。</p>
+    </div>
+    <div class="play-grid">
+      <article class="pcard" data-reveal>
+        <div class="num">壹</div>
+        <h3>古代经营系统</h3>
+        <p>收获作物、完成委托、交付订单、落成建筑，都能攒下「驿务点」。在驿务簿里兑换五谷种子、雏鸡羊羔、溪鲫麸料与珍珠羊毛，让经营转起来。</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <div class="num">贰</div>
+        <h3>四季节庆</h3>
+        <p>一季二十八天，每季一天节庆：春七桃花会卖货多一成半，夏十四荷月集市抛竿不耗体力，秋十五山神庙会敬香翻倍，冬二十一围炉节灶台热饭更暖。</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <div class="num">叁</div>
+        <h3>自由营造</h3>
+        <p>引水车、小作坊、溪畔茶棚，鸡舍、羊棚、鱼塘——按格选址、逐格调整，建错了还能免费迁址。街上的摊位、牌坊与灯火，会随小镇成长一处处「长」出来。</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <div class="num">肆</div>
+        <h3>桃溪风物</h3>
+        <p>古井打水、埠头垂钓、山庙敬香、荷塘采莲。给乡邻带一份偏爱的小礼物，聊聊天、交交货，交情到了自然有回礼。</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <div class="num">伍</div>
+        <h3>南坡牧场</h3>
+        <p>养鸡下蛋、养羊剪毛，羊毛两绞在作坊捻成毛线；鱼塘里溪鲫成群，养得久了会育出塘底珍珠。喂饱、抚摸，清晨醒来便有好消息。</p>
+      </article>
+      <article class="pcard" data-reveal>
+        <div class="num">陆</div>
+        <h3>天光与来信</h3>
+        <p>晨雾贴地、黄昏暖橙、夜色深蓝；春有花瓣，夏有萤火，秋有落叶，冬有细雪。每天清晨，都有一封乡邻写给你的信，提醒你换季、备料、别太累。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 风物 -->
+  <section class="world" id="world">
+    <div class="world-in" data-reveal>
+      <div>
+        <h2>桃溪一脉，四时可游</h2>
+        <p>从院落的田畦走到桃溪渡的古井，再沿后山石阶登上山神庙；入夜后，市集摊位、牌坊灯笼与后山石灯会一盏盏亮起。这里的每一处，都可以点一下就走过去。</p>
+      </div>
+      <div class="places">
+        <div class="place"><b>桃溪驿</b><span>旧驿站与三亩薄田，引水车、小作坊、溪畔茶棚皆建于此。</span></div>
+        <div class="place"><b>桃溪渡</b><span>古井广场与石埠头，种子铺、寄售摊、茶摊沿街排开。</span></div>
+        <div class="place"><b>桃溪后山</b><span>茶垄梯田、山涧细瀑、观景亭，与一座青瓦飞檐的山神庙。</span></div>
+        <div class="place"><b>驿舍内景</b><span>堂屋、卧房与灶房。架子床上，狸花猫睡在床尾。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="download" id="download">
+    <div class="dl-card" data-reveal>
+      <div>
+        <span class="sec-no">肆 · 下载</span>
+        <h2>来桃溪，做一任驿丞</h2>
+        <p class="dl-sub">在 TapTap 搜索「桃溪田舍」，或直接点击下方按钮，通过 TapTap 官方渠道下载游戏。</p>
+        <a class="tap-widget" id="tap-download-2" href="https://tap.cn/k0hoG9Oj" target="_blank" rel="noopener" aria-label="在 TapTap 下载桃溪田舍">
+          <img src="assets/icon.png" alt="">
+          <span class="tw-t">
+            <b>在 TapTap 下载《桃溪田舍》</b>
+            <small>TapTap 官方下载 · 手机 / PC 均可游玩</small>
+          </span>
+          <span class="tw-logo">TapTap</span>
+        </a>
+        <ul class="dl-meta">
+          <li>单人 · 横屏</li>
+          <li>支持手机与 PC</li>
+          <li>单机经营</li>
+          <li>自动存档</li>
+        </ul>
+      </div>
+      <div class="qr-box">
+        <img src="assets/qr.png" alt="扫码前往 TapTap 下载《桃溪田舍》二维码">
+        <b>手机扫码 · TapTap 下载</b>
+        <span>使用 TapTap App 或系统相机扫码</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-left"><img src="assets/icon.png" alt="">桃溪田舍 · 官方网站</div>
+    <div class="foot-links">
+      <a href="#story">缘起</a>
+      <a href="#scenes">实机画面</a>
+      <a href="#play">玩法</a>
+      <a href="#download">下载</a>
+    </div>
+    <div class="foot-copy">© 2026 桃溪田舍 · 保留所有权利。本站为《桃溪田舍》官方网站。</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实机画面放大预览">
+  <img src="" alt="">
+  <span></span>
+</div>
+
+<script>
+(function(){
+  // 截图灯箱
+  var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('span');
+  document.querySelectorAll('.shot').forEach(function(fig){
+    fig.addEventListener('click',function(){
+      lbImg.src=fig.getAttribute('data-full');
+      lbImg.alt=fig.querySelector('img').alt;
+      lbCap.textContent=fig.getAttribute('data-cap')||'';
+      lb.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  // 滚动淡入
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
